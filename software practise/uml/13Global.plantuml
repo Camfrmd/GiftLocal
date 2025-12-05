@@ -1,0 +1,65 @@
+@startuml
+left to right direction
+actor "Visiteur" as V
+actor "Client" as C
+actor "Artisan" as A
+actor "Administrateur" as Admin
+actor "Gestionnaire de commandes" as G
+package "Giflocal System" {
+  usecase "User Management (Inscription/Connexion)" as UC2
+  usecase "Système de notification" as UC3
+  usecase "Messagerie" as UC4
+  usecase "Gestion des utilisateurs" as UC5
+  usecase "Avis" as UC6
+  usecase "Signalements" as UC7
+  usecase "Gestion des produits" as UC8
+  usecase "Gestion des coffrets" as UC9
+  usecase "Gestion des artisans (Vitrine)" as UC10
+  usecase "Gestion du panier" as UC11
+  usecase "Gestion des commandes" as UC12
+  usecase "Paiement" as UC13
+}
+
+V --> UC2
+C --> UC2
+A --> UC2
+Admin --> UC2
+
+G--> UC2
+G --> UC4
+UC9 --> G
+G --> UC12
+
+
+UC3 --> C
+UC3 --> A
+UC3 --> G
+UC3 --> Admin
+
+C --> UC11
+C --> UC9
+UC12 --> C
+C --> UC13
+C --> UC6
+C --> UC4
+UC10 --> C
+C --> UC7
+
+A --> UC8
+A --> UC12
+A --> UC4
+A --> UC7
+UC6 --> A
+UC12 --> A
+
+
+
+Admin -->UC4
+Admin --> UC5
+UC7 --> Admin
+Admin --> UC10
+Admin --> UC6
+Admin --> UC8
+
+
+@enduml

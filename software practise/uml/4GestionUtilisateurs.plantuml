@@ -1,0 +1,17 @@
+@startuml
+left to right direction
+actor "Administrateur" as Admin
+
+package "Gestion des utilisateurs" {
+  usecase "Consulter liste utilisateurs" as UC_List
+  usecase "Filtrer" as UC_Filter
+  usecase "Consulter/Modifier informations" as UC_Edit
+  usecase "Supprimer compte" as UC_Delete
+}
+
+Admin --> UC_List
+UC_List ..> UC_Filter : include
+Admin --> UC_Edit
+Admin --> UC_Delete
+
+@enduml

@@ -1,0 +1,20 @@
+@startuml
+left to right direction
+actor "Artisan" as A
+
+package "Gestion des produits" {
+  usecase "Ouvrir module Produits" as UC_Open
+  usecase "Créer produit" as UC_Create
+  usecase "Modifier produit (Infos, Stock, Photos)" as UC_Update
+  usecase "Supprimer produit" as UC_Delete
+  usecase "Activer/Désactiver produit" as UC_Toggle
+}
+
+A --> UC_Open
+A --> UC_Create
+A --> UC_Update
+A --> UC_Delete
+A --> UC_Toggle
+
+
+@enduml

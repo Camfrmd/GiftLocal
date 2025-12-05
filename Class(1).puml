@@ -1,0 +1,330 @@
+@startuml GiftLocal_Desktop_Diagramme_Classes_Complet
+skinparam linetype ortho
+skinparam classAttributeIconSize 0
+
+' CLASSE ABSTRAITE UTILISATEUR
+
+abstract class Utilisateur {
+  - id: int
+  - nom: String
+  - prenom: String
+  - email: String
+  - motDePasse: String
+  - notifications: List<Notification>
+  --
+  + setUtilisateur(nom: String, prenom: String, email: String): void
+  + getNom(): String
+  + getPrenom(): String
+  + getEmail(): String
+  + getNotifications(): List<Notification>
+}
+
+
+' CLASSES HÉRITÉES : ADMIN, CLIENT, ARTISAN, GESTIONNAIRE
+
+class Administrateur {
+  --
+}
+
+class Client {
+  - adresses: List<AdresseLivraison>
+  --
+
+}
+
+class Artisan {
+  - nomAtelier: String
+  - localisation: Adresse
+  - specialite: String
+  - numeroSIRET: int
+  - noteMoyenne: float
+  - estValide: boolean
+  --
+  + setProfil(nom: String, adresse: Adresse, specialite: String, siret: int): void
+  + getNomAtelier(): String
+  + getLocalisation(): Adresse
+  + getSpecialite(): String
+  + getnumSIRET(): int
+  + getNoteMoyenne(): int
+  + getEstValide(): boolean
+}
+
+class GestionnaireCommande {
+  --
+}
+
+Utilisateur <|-- Administrateur
+Utilisateur <|-- Client
+Utilisateur <|-- Artisan
+Utilisateur <|-- GestionnaireCommande
+
+
+' PRODUITS ET CATÉGORIES
+
+class Produit {
+  - id: int
+  - nom: String
+  - description: String
+  - prix: float
+  - photo: Image
+  - stock: int
+  - estActif: boolean
+  --
+  + setNom(nom: string): void
+  + setDescription(des: string): void
+  + setPrix(prix: float): void
+  + setPhotos(cheminPhoto: string): void
+  + setStock(stock: int): void
+  + setStatut(estActif: boolean): void
+  + getPhoto(): Image
+  + getNom(): String
+  + getDescription(): String
+  + getPrix(): float
+  + getStock(): int
+  + getEstActif(): boolean
+}
+
+class CategorieProduit {
+  - id: int
+  - nom: String
+  - description: String
+  --
+  + setCategorie(nom: String, description: String): void
+  + getNom(): String
+  + getDescription(): String
+}
+
+
+Produit --> "1" CategorieProduit : "appartient à >"
+Artisan "1" -- "0..*" Produit : "< propose"
+
+
+' COFFRETS CADEAUX
+
+class CoffretCadeau {
+  - id: int
+  - nom: String
+  - prix: float
+  - listeProduits: List<Produit>
+  - messagePersonnalise: String
+  - couleurEmballage: String
+  --
+  + addProduit(produit: Produit): void
+  + removeProduit(produitId: int): void
+  + personnaliser(message: String, couleur: String): void
+  + calculerPrixTotal(): float
+  + getNom(): String
+  + getPrix(): float
+  + getListeProduits(): List<Produit>
+  + getMessagePersonnalise(): String
+  + getCouleurEmballage(): String
+}
+
+CoffretCadeau --> "1..*" Produit : "< contient"
+Client "1" -- "0..*" CoffretCadeau : "< compose"
+
+' ARTICLE
+
+abstract class Article {
+  - id: int
+  - nom: String
+  - prix: float
+  - quantite: int
+  -- 
+  + setArticle(nom: String, prix: float, quantite: int): void
+  + getNom(): String
+  + getPrix(): float
+  + getQuantite(): int
+}
+
+Article <|-- Produit
+Article <|-- CoffretCadeau
+
+' PANIER
+
+class Panier {
+  - id: int
+  - listeArticles: List<Article>
+  --
+  + addArticle(article: Article): void
+  + removeArticle(article: Article): void
+  + getListeArticles(): List<Article>
+  + calculerTotal(): float
+  + viderPanier(): void
+}
+
+Client "1" -- "1" Panier : "possède >"
+Panier "1" *-- "0..*" Article : "contient >"
+
+
+' COMMANDES
+
+class Commande {
+  - id: int
+  - numCommande: String
+  - statut: StatutCommande
+  - dateCommande: Date
+  - dateExpedition: Date
+  - dateReception: Date
+  - total: float
+  - articles: List<Article>
+  --
+  + Commande(panier: Panier, adresse: AdresseLivraison): void
+  + setStatut(nouveauStatut: String): void
+  + getStatut(): StatutCommande
+  + calculerTotal(): float
+  + getNumCommande(): int
+  + getStatut(): StatutCommande
+  + getDateCommande(): Date
+  + getDateExpedition(): Date
+  + getDateReception(): Date
+  + getTotal(): float
+  + getArticles(): List<Article>
+}
+
+enum StatutCommande {
+  VALIDEE
+  EN_PREPARATION
+  EXPEDIEE
+  CLOTUREE
+}
+
+Commande "0..*" -- "1" Client : "< passe"
+Commande "1" -- "1..*" Artisan : "reçoit >"
+Commande --> AdresseLivraison : "livre à >"
+Commande "0..*" -- "1" GestionnaireCommande : "< gère"
+Commande ..> StatutCommande : "utilise"
+Commande --> "1..*" Article : "> se compose"
+
+
+' ADRESSE LIVRAISON
+
+class Adresse {
+  - id: int
+  - rue: String
+  - numRue: int
+  - codePostal: int
+  - ville: String
+  --
+  + setAdresse(rue: String, num: int, codePostal: int, ville: String): void
+  + getRue(): String
+  + getNumRue(): int
+  + getCodePostal(): int
+  + getVille(): String
+}
+
+Client --> "0..*" Adresse : "possède >"
+Artisan --> "0..n" Adresse : "localiser >"
+
+
+' AVIS ET ÉVALUATIONS
+
+class Avis {
+  - id: int
+  - note: int
+  - commentaire: String
+  - dateCreation: Date
+  --
+  + getNom() : String
+  + getCommentaire(): String
+  + getDate(): Date
+}
+
+Client "1" -- "0..*" Avis : "< rédige"
+Artisan "1" -- "0..*" Avis : "reçoit >"
+Administrateur "1" -- "0..*" Avis : "< modère"
+Commande --> "0..1" Avis : "< génère"
+
+
+' MESSAGERIE
+
+class Conversation {
+  - id: int
+  - destinataire: Utilisateur
+  - messages: List<Message>
+  --
+  + getMessages() : List<Message>
+  + getDestinataire(): Utilisateur
+}
+
+class Message {
+  - id: int
+  - expediteur: Utilisateur
+  - destinataire: Utilisateur
+  - contenu: String
+  - dateEnvoi: Date
+  --
+  + getExpediteur() : Utilisateur
+  + getDestinataire() : Utilisateur
+  + getContenu(): String
+  + getDateEnvoi(): Date
+}
+
+Utilisateur "2" -- "0..*" Conversation : "participe >"
+Conversation "1" *-- "0..*" Message : "contient >"
+Message --> "2" Utilisateur : "possède >"
+Commande "1" -- "1" Conversation : "< crée automatiquement"
+
+
+' NOTIFICATIONS
+
+class Notification {
+  - id: int
+  - contenu: String
+  - type: TypeNotification
+  - estLue: boolean
+  - dateCreation: Date
+  - priorite: String
+  --
+  + getNotification(): void
+  + setLue(estLue: boolean): void
+}
+
+enum TypeNotification {
+  NOUVELLE_COMMANDE
+  EXPEDITION_COMMANDE
+  NOUVEAU_MESSAGE
+  CHANGEMENT_STATUT
+  NOUVEL_AVIS
+  ALERTE_STOCK
+}
+
+Utilisateur --> "0..*" Notification : "< reçoit"
+Notification ..> TypeNotification : "utilise"
+
+' SIGNALEMENTS
+
+class Signalement {
+  - id: int
+  - motif: String
+  - description: String
+  - dateSignalement: Date
+  --
+  + getMotif(): String
+  + getDescription(): String
+  + getDateSignalement(): Date
+}
+
+Utilisateur "1" -- "0..*" Signalement : "< signale"
+Administrateur "1" -- "0..*" Signalement : "< traite"
+Signalement "0..*" -- "0..1" Avis : "concerne >"
+Signalement "0..*" -- "0..1" Produit : "concerne >"
+Signalement "0..*" -- "0..1" Message : "concerne >"
+
+
+' GESTION DES FICHIERS LOCAUX
+
+class Image {
+  - cheminPhoto: String
+  --
+  + getImage(chemin: String): Image
+  + setImage(image: Image): void
+}
+
+Produit ..> Image : "utilise"
+CoffretCadeau ..> Image : "utilise"
+Artisan ..> Image : "utilise"
+
+
+
+@enduml

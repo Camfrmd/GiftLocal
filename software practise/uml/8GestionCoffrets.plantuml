@@ -1,0 +1,19 @@
+@startuml
+left to right direction
+actor "Client" as C
+
+package "Gestion des coffrets" {
+  usecase "Créer coffret" as UC_Create
+  usecase "Sélectionner produits composants" as UC_Select
+  usecase "Personnaliser (Message/Emballage)" as UC_Custom
+  usecase "Ajouter au panier" as UC_AddCart
+  usecase "Modifier/Supprimer coffret" as UC_Edit
+}
+
+C --> UC_Create
+UC_Create ..> UC_Select : include
+UC_Create ..> UC_Custom : include
+UC_Create ..> UC_AddCart : include
+C --> UC_Edit
+
+@enduml

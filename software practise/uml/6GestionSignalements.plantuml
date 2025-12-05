@@ -1,0 +1,22 @@
+@startuml
+left to right direction
+actor "Utilisateur (Client/Artisan)" as U
+actor "Administrateur" as Admin
+
+package "Signalements" {
+  usecase "Soumettre signalement" as UC_Submit
+  usecase "Consulter liste signalements" as UC_List
+  usecase "Traiter signalement" as UC_Process
+  usecase "Supprimer contenu" as UC_DeleteContent
+  usecase "Notifier utilisateurs concernés" as UC_Notify
+}
+
+U --> UC_Submit
+Admin --> UC_List
+Admin --> UC_Process
+
+
+UC_Process <.. UC_DeleteContent : extend
+UC_Process ..> UC_Notify : include
+
+@enduml

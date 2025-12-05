@@ -1,0 +1,21 @@
+@startuml
+left to right direction
+actor "Client" as C
+rectangle "Système" as Sys
+
+package "Gestion du panier" {
+  usecase "Ajouter produit/coffret" as UC_Add
+  usecase "Modifier quantités" as UC_EditQty
+  usecase "Supprimer article" as UC_Remove
+  usecase "Calculer total (Remises)" as UC_Calc
+  usecase "Valider panier" as UC_Validate
+}
+
+C --> UC_Add
+C --> UC_EditQty
+C --> UC_Remove
+C --> UC_Validate
+
+Sys --> UC_Calc
+UC_Validate ..> UC_Calc : include
+@enduml

@@ -1,0 +1,27 @@
+@startuml
+left to right direction
+actor "Client" as C
+actor "Administrateur" as Admin
+actor "Artisan/Client" as A
+
+package "Avis" {
+  usecase "Confirmation de commande" as UC_Confirm
+  usecase "Saisir note et commentaire" as UC_Rate
+  usecase "Modérer avis" as UC_Mod
+  usecase "Valider avis" as UC_Validate
+  usecase "Supprimer avis inapproprié" as UC_Suppress
+  usecase "Consulter avis et moyenne" as UC_View
+}
+
+C --> UC_Confirm
+C --> UC_Rate
+UC_Rate ..> UC_Confirm : prerequis
+
+Admin --> UC_Mod
+UC_Mod <.. UC_Validate : extend
+UC_Mod <.. UC_Suppress : extend
+
+A --> UC_View
+UC_Validate --> UC_View : "Publication"
+
+@enduml

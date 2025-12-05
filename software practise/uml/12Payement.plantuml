@@ -1,0 +1,21 @@
+@startuml
+left to right direction
+actor "Client" as C
+rectangle "Système" as Sys
+
+package "Paiement" {
+  usecase "Initier paiement" as UC_Pay
+  usecase "Enregistrer transaction" as UC_Record
+  usecase "Générer facture" as UC_Invoice
+  usecase "Mettre à jour historique paiements" as UC_History
+  usecase "Mettre à jour état de la commande" as UC_Command
+}
+
+C --> UC_Pay
+UC_Pay --> Sys
+Sys --> UC_Record
+Sys --> UC_Invoice
+Sys --> UC_History
+Sys --> UC_Command
+
+@enduml

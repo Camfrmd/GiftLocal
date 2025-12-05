@@ -1,0 +1,20 @@
+@startuml
+left to right direction
+actor "Utilisateur connecté" as C
+rectangle "Système" as Sys
+
+package "Messagerie" {
+  usecase "Création auto conversation" as UC_AutoCreate
+  usecase "Envoyer message" as UC_Send
+  usecase "Recevoir/Lire message" as UC_Read
+  usecase "Notifier nouveau message" as UC_Notify
+}
+
+Sys --> UC_AutoCreate : "À la création de commande"
+Sys --> UC_Notify
+
+C --> UC_Send
+UC_Read --> C
+
+UC_Send ..> UC_Notify : triggers
+@enduml

@@ -1,0 +1,25 @@
+@startuml
+left to right direction
+actor "Utilisateur Authentifié" as U
+rectangle "Système" as Sys
+
+package "Système de notification" {
+  usecase "Recevoir notification" as UC_Receive
+  usecase "Consulter historique notifications" as UC_History
+  usecase "Générer notification (Événement)" as UC_Gen
+}
+
+
+U --> UC_History
+Sys --> UC_Gen
+UC_Gen --> UC_Receive : "Déclenche"
+UC_Receive --> U
+
+note right of UC_Gen
+  Événements:
+  - Nouvelle commande
+  - Expédition
+  - Nouveau message
+  - Nouvel avis
+end note
+@enduml

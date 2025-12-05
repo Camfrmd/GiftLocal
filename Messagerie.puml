@@ -1,0 +1,187 @@
+@startuml
+
+left to right direction
+
+interface ChatIF {
+    --
+    + display(string): void
+}
+
+class ClientConsole {
+    -- 
+    + display(string): void
+    + accept(): void
+}
+
+ClientConsole ..> ChatIF 
+
+abstract class Utilisateur {
+  - id: int
+  - nom: String
+  - prenom: String
+  - email: String
+  - motDePasse: String
+  - notifications: List<Notification>
+  --
+  + setUtilisateur(nom: String, prenom: String, email: String): void
+  + getNom(): String
+  + getPrenom(): String
+  + getEmail(): String
+  + getNotifications(): List<Notification>
+  + handleMsgFromServer(string): void
+  + connexionEstablished(): void
+  + connexionClosed(): void
+  + connexionException(Exception): void
+  + update(Observable, Object): void
+  + handleMsgFromClientUI(string): void
+}
+
+ClientConsole --> Utilisateur : "client"
+Utilisateur --> ClientConsole 
+Utilisateur --> ChatIF : "ClientUI"
+Utilisateur ..> Observer : "implémente"
+Utilisateur --> Conversation
+
+interface Observer {
+    -- 
+    + update(Observable, Object): void
+}
+
+class Observable {
+    --
+}
+Observable "*"--"*" Observer
+
+class Conversation {
+    - id: int
+    - destinataire: Utilisateur
+    - messages: List<Message>
+    --
+    + getMessages() : List<Message>
+    + getDestinataire(): Utilisateur
+    + handleMsgFromServer(string): void
+    + connexionEstablished(): void
+    + connexionClosed(): void
+    + connexionException(Exception): void
+    + sendToServer(string): void
+}
+
+class Message {
+  - id: int
+  - expediteur: Utilisateur
+  - destinataire: Utilisateur
+  - contenu: String
+  - dateEnvoi: Date
+  --
+  + getExpediteur() : Utilisateur
+  + getDestinataire() : Utilisateur
+  + getContenu(): String
+  + getDateEnvoi(): Date
+}
+
+
+Conversation "1" *-- "0..*" Message : "contient >"
+Conversation --|> Observable
+Conversation --> AdaptableClient
+
+class AdaptableClient {
+    --
+    + handleMsgFromServer(string): void
+    + connexionEstablished(): void
+    + connexionClosed(): void
+    + connexionException(Exception): void
+}
+AdaptableClient --> Conversation
+
+abstract class AbstractClient {
+    --
+    + sendToServer(string): void
+}
+
+AdaptableClient --|> AbstractClient
+
+
+class serverConsole {
+    --
+    + display(string): void
+    + accept(): void   
+}
+
+serverConsole ..> ChatIF
+serverConsole --> EchoServer : "ServerUI"
+
+
+class EchoServer {
+    --
+    + handleMsgFromClient(string, ConnectionToClient): void
+    + handleMsgFromServer(String): void
+    + serverStarted(): void
+    + serverClosed(): void
+    + serverStopped(): void
+    + clientConnected(): void
+    + clientDisconnected(): void
+    + clientException(Exception): void
+}
+
+EchoServer --> ChatIF
+EchoServer ..> Observer
+EchoServer --> ObservableOriginatorServer
+
+
+abstract class AbstractServer {
+    --
+    + handleMsgFromClient(string, ConnectionToClient): void
+    + receiveMsgFromClient(string, ConnectionToClient): void
+}
+
+AbstractServer -->"0..1" AbstractConnexionFactory
+
+class AdaptableServer {
+    --
+    + handleMsgFromClient(string, ConnectionToClient): void
+    + clientConnected(): void
+    + clientDisconnected(): void
+    + clientException(Exception): void
+}
+
+AdaptableServer --> ObservableServer
+AdaptableServer --> AbstractServer
+
+class ObservableServer {
+    --
+    + handleMsgFromClient(string, ConnectionToClient): void
+    + serverStarted(): void
+    + serverClosed(): void
+    + serverStopped(): void
+    + clientConnected(): void
+    + clientDisconnected(): void
+    + clientException(Exception): void
+}
+
+ObservableServer ..> Observable
+ObservableServer --> AdaptableServer
+
+class ObservableOriginatorServer {
+    --
+    + handleMsgFromClient(string, ConnectionToClient): void
+}
+
+ObservableOriginatorServer ..> ObservableServer
+
+class ConnectionToClient {
+    --
+    + sendToClient(string): void
+    + handleMsgFromClient(string): void
+}
+
+ConnectionToClient "0..*" -- "1" AbstractServer
+
+interface AbstractConnexionFactory {
+    + createConnection()
+}
+
+
+
+
+
+@enduml

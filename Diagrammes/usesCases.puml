@@ -1,0 +1,87 @@
+@startuml
+
+left to right direction
+
+
+actor "Visiteur" as Visiteur
+actor "Client" as Client
+actor "Artisan" as Artisan
+actor "Administrateur" as Admin
+
+
+package "Authentification & Accès" {
+  usecase "Login" as UC1
+  usecase "Récupération mot de passe" as UC1a
+  usecase "Création d'un compte" as UC1b
+  usecase "Système de notification" as UC2
+  usecase "Messagerie" as UC3
+}
+
+Visiteur --> UC1
+UC1 --> UC1a : <<extend>>
+UC1 --> UC1b : <<extend>>
+
+Client --> UC1
+Client --> UC2
+Client --> UC3
+
+Artisan --> UC1
+Artisan --> UC2
+Artisan --> UC3
+
+Admin --> UC1
+Admin --> UC2
+
+package "Gestion des utilisateurs & Modération" {
+  usecase "Administration des comptes utilisateurs" as UC4
+  usecase "Gestion des avis" as UC5
+  usecase "Gestion des signalements" as UC6
+}
+
+Admin --> UC4
+Admin --> UC5
+Admin --> UC6
+
+Client --> UC5
+Client --> UC6
+
+Artisan --> UC5
+Artisan --> UC6
+
+
+package "Catalogue produits & coffrets" {
+  usecase "Gestion des produits" as UC7
+  usecase "Gestion des coffrets" as UC8
+  usecase "Gestion des artisans" as UC9
+}
+
+Artisan --> UC7
+Artisan --> UC8
+Artisan --> UC9
+
+Admin --> UC7
+Admin --> UC8
+Admin --> UC9
+
+Client --> UC8
+Client --> UC9
+
+
+package "Achat & Commande" {
+  usecase "Gestion du panier" as UC10
+  usecase "Gestion des commandes" as UC11
+  usecase "Paiement" as UC12
+}
+
+Client --> UC10
+Client --> UC11
+Client --> UC12
+
+Artisan --> UC11
+Admin --> UC11
+
+UC10 --> UC11 : <<include>>
+UC11 --> UC12 : <<include>>
+
+
+@enduml

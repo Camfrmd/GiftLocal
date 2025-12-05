@@ -1,0 +1,27 @@
+@startuml
+left to right direction
+actor "Visiteur" as V
+actor "Utilisateur (Client/Artisan/Admin/Gestionnaire de commande)" as U
+
+package "User Management" {
+  usecase "S'inscrire" as UC_Register
+  usecase "Se connecter" as UC_Login
+  usecase "Saisir données communes" as UC_DataCommon
+  usecase "Saisir données spécifiques (Artisan/Client)" as UC_DataSpec
+  usecase "Valider email" as UC_ValidEmail
+  usecase "Récupérer mot de passe oublié" as UC_Recover
+  usecase "Réinitialiser mot de passe" as UC_Reset
+}
+
+V --> UC_Register
+V --> UC_Login
+
+UC_Register ..> UC_DataCommon : include
+UC_Register ..> UC_DataSpec : include
+UC_Register ..> UC_ValidEmail : include
+
+U --> UC_Login
+UC_Login <.. UC_Recover : extend
+UC_Recover ..> UC_Reset : include
+
+@enduml

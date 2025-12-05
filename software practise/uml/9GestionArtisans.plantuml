@@ -1,0 +1,14 @@
+@startuml
+left to right direction
+actor "Client" as C
+
+package "Gestion des artisans" {
+  usecase "Rechercher artisans (Filtres)" as UC_Search
+  usecase "Consulter vitrine (Produits/Avis)" as UC_View
+}
+
+
+C --> UC_Search
+C --> UC_View
+
+@enduml

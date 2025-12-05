@@ -1,0 +1,30 @@
+@startuml
+left to right direction
+actor "Client" as C
+actor "Artisan" as A
+actor "Gestionnaire de commande" as G
+rectangle "Système" as Sys
+
+package "Gestion des commandes" {
+  usecase "Créer commande" as UC_Create
+  usecase "Mettre à jour statut" as UC_UpdateStatus
+  usecase "Suivre état commande" as UC_Track
+  usecase "Confirmer réception" as UC_Confirm
+  usecase "Consulter historique" as UC_History
+}
+
+Sys --> UC_Create : "Depuis validation panier"
+
+G --> UC_UpdateStatus
+note right of UC_UpdateStatus
+  Statuts: En attente, Payée,
+  En préparation, Expédiée,
+  Livrée, Clôturée
+end note
+
+A --> UC_Track
+C --> UC_Track
+C --> UC_Confirm
+C --> UC_History
+
+@enduml
